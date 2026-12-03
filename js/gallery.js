@@ -551,7 +551,8 @@
     var s = state.session;
     clearSession();
     refreshAdminUi();
-    setStatus('uploadStatus', '로그아웃했습니다.', 'info');
+    setStatus('uploadStatus', '', '');
+    setStatus('loginStatus', '로그아웃했습니다. 사진을 올리려면 다시 로그인해 주세요.', 'info');
     if (s && s.access_token) {
       fetch(SUPABASE_URL + '/auth/v1/logout', {
         method: 'POST',
