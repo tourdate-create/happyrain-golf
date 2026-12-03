@@ -713,6 +713,25 @@ body.nav-open .mobile-nav { opacity: 1; visibility: visible; transform: none; }
   justify-content: center;
 }
 
+/* wide feature card (spans the tour grid) */
+.tour-card--wide {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  align-items: stretch;
+}
+.tour-card--wide .tour-card-media {
+  aspect-ratio: auto;
+  height: 100%;
+  min-height: 320px;
+}
+.tour-card--wide .tour-card-body {
+  justify-content: center;
+}
+.tour-card--wide .tour-card-body .link-arrow {
+  margin-top: 4px;
+}
+
 /* split feature */
 .feature-split {
   display: grid;
@@ -1217,6 +1236,145 @@ body.nav-open .mobile-nav { opacity: 1; visibility: visible; transform: none; }
   color: var(--green-900);
 }
 
+/* gold coast long stay */
+.longstay-hero {
+  position: relative;
+  margin: 0 0 clamp(28px, 4vw, 42px);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--ivory);
+}
+.longstay-hero img {
+  display: block;
+  width: 100%;
+  height: clamp(220px, 30vw, 360px);
+  object-fit: cover;
+  object-position: center 58%;
+}
+.longstay-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(7, 27, 21, 0) 42%, rgba(7, 27, 21, 0.62) 100%);
+  pointer-events: none;
+}
+.longstay-hero-caption {
+  position: absolute;
+  left: clamp(18px, 3vw, 34px);
+  right: clamp(18px, 3vw, 34px);
+  bottom: clamp(16px, 2.6vw, 28px);
+  z-index: 1;
+  color: var(--white);
+}
+.longstay-hero-caption b {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  margin-bottom: 6px;
+}
+.longstay-hero-caption span {
+  font-family: var(--font-serif);
+  font-size: clamp(1rem, 1.7vw, 1.32rem);
+  line-height: 1.55;
+  text-shadow: 0 1px 14px rgba(7, 27, 21, 0.55);
+}
+.longstay-lead {
+  display: grid;
+  gap: 14px;
+  max-width: 940px;
+  margin-bottom: clamp(32px, 4vw, 48px);
+}
+.longstay-lead p {
+  color: var(--muted);
+  line-height: 1.9;
+}
+.longstay-terms {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
+.longstay-term {
+  background: var(--ivory);
+  padding: clamp(22px, 2.6vw, 32px);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.longstay-term .k {
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold-strong);
+}
+.longstay-term b {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.3vw, 1.95rem);
+  font-weight: 500;
+  line-height: 1.1;
+  color: var(--green-800);
+}
+.longstay-term p {
+  font-size: 0.9rem;
+  color: var(--muted);
+  line-height: 1.8;
+}
+.longstay-term ul {
+  display: grid;
+  gap: 7px;
+  margin-top: 4px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.longstay-term ul li {
+  position: relative;
+  padding-left: 16px;
+  font-size: 0.84rem;
+  color: var(--muted);
+  line-height: 1.7;
+}
+.longstay-term ul li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.6em;
+  width: 6px;
+  height: 6px;
+  border: 1px solid var(--gold-strong);
+  transform: rotate(45deg);
+}
+.longstay-contact {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: clamp(20px, 3vw, 40px);
+  align-items: center;
+  margin-top: clamp(36px, 5vw, 56px);
+  padding: clamp(24px, 3.2vw, 38px);
+  background: var(--white);
+  border: 1px solid var(--line);
+}
+.longstay-contact h3 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.2rem, 2vw, 1.5rem);
+  margin: 10px 0 12px;
+}
+.longstay-contact p {
+  font-size: 0.92rem;
+  color: var(--muted);
+  line-height: 1.8;
+}
+.longstay-contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
 /* goldcoast optional tours */
 .optional-grid {
   display: grid;
@@ -1387,6 +1545,10 @@ body.nav-open .mobile-nav { opacity: 1; visibility: visible; transform: none; }
   .footer-top { grid-template-columns: 1fr 1fr; }
   .footer-brand { grid-column: 1 / -1; }
   .optional-grid { grid-template-columns: 1fr; }
+  .tour-card--wide { grid-template-columns: 1fr; }
+  .tour-card--wide .tour-card-media { aspect-ratio: 16 / 10; height: auto; min-height: 0; }
+  .longstay-terms { grid-template-columns: 1fr; }
+  .longstay-contact { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 640px) {
