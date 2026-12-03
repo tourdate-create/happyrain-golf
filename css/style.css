@@ -1137,6 +1137,86 @@ body.nav-open .mobile-nav { opacity: 1; visibility: visible; transform: none; }
   align-items: start;
 }
 
+/* resort maps */
+.map-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px 28px;
+  margin-bottom: clamp(18px, 2.4vw, 26px);
+}
+.map-head h3 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.2rem, 2vw, 1.6rem);
+  margin: 10px 0 0;
+}
+.map-head-note {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.map-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: clamp(16px, 2vw, 26px);
+  align-items: start;
+}
+.map-card {
+  margin: 0;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+.map-card-link {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--mint-50);
+}
+.map-card-link img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.4s var(--ease), transform 0.6s var(--ease);
+}
+/* 세로 브로셔는 상단(지도·목록)이 보이도록 자른다 */
+.map-card--brochure .map-card-link img { object-position: center top; }
+.map-card-link:hover img,
+.map-card-link:focus-visible img { opacity: 0.94; transform: scale(1.01); }
+.map-card-zoom {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  padding: 6px 12px;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  color: var(--white);
+  background: rgba(7, 27, 21, 0.62);
+  border-radius: 999px;
+  pointer-events: none;
+}
+.map-card-link:hover .map-card-zoom { background: var(--emerald-dark); }
+.map-card figcaption {
+  padding: 14px 16px 16px;
+  border-top: 1px solid var(--line);
+  font-size: 0.85rem;
+  line-height: 1.75;
+  color: var(--muted);
+}
+.map-card figcaption strong {
+  display: block;
+  margin-bottom: 3px;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 0.95rem;
+  color: var(--green-900);
+}
+
 /* checklist */
 .check-list { display: grid; gap: 12px; }
 .check-list li {
@@ -1330,6 +1410,7 @@ body.nav-open .mobile-nav { opacity: 1; visibility: visible; transform: none; }
   .stat { padding: 22px; }
   .why-grid { grid-template-columns: 1fr; }
   .course-grid { grid-template-columns: 1fr; }
+  .map-grid { grid-template-columns: 1fr; }
   .factbar-inner { grid-template-columns: 1fr; }
   .factbar-item { border-left: 0; border-top: 1px solid var(--line); padding-left: 0; padding: 16px 0; }
   .factbar-item:first-child { border-top: 0; }
