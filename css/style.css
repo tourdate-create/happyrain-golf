@@ -1518,6 +1518,57 @@ body.nav-open .mobile-nav { opacity: 1; visibility: visible; transform: none; }
 }
 .js .reveal.is-visible { opacity: 1; transform: none; }
 
+/* ---------- Port Stephens product ---------- */
+.course-grid--two { grid-template-columns: repeat(2, 1fr); }
+
+.itinerary-day .itinerary-sub {
+  margin-top: 8px;
+  font-size: 0.8rem;
+  color: var(--green-600);
+  line-height: 1.7;
+}
+
+.dining-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
+.dining-card {
+  background: var(--ivory);
+  padding: clamp(22px, 2.4vw, 30px);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.dining-card .place {
+  font-family: var(--font-display);
+  font-size: 0.76rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold-strong);
+}
+.dining-card h4 {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.dining-card p { font-size: 0.87rem; color: var(--muted); line-height: 1.8; }
+.dining-card a {
+  margin-top: auto;
+  align-self: flex-start;
+  font-size: 0.8rem;
+  color: var(--emerald);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(18, 121, 90, 0.35);
+  padding-bottom: 2px;
+  word-break: break-all;
+}
+.dining-card a:hover { color: var(--emerald-dark); border-bottom-color: var(--emerald-dark); }
+.dining-card--wide { grid-column: 1 / -1; }
+
 /* ---------- Responsive ---------- */
 @media (max-width: 1080px) {
   .nav { gap: 24px; }
@@ -1601,6 +1652,8 @@ body.nav-open .mobile-nav { opacity: 1; visibility: visible; transform: none; }
   .course-grid { grid-template-columns: 1fr; }
   .map-grid { grid-template-columns: 1fr; }
   .sights-grid { grid-template-columns: 1fr; }
+  .course-grid--two { grid-template-columns: 1fr; }
+  .dining-grid { grid-template-columns: 1fr; }
   .factbar-inner { grid-template-columns: 1fr; }
   .factbar-item { border-left: 0; border-top: 1px solid var(--line); padding-left: 0; padding: 16px 0; }
   .factbar-item:first-child { border-top: 0; }
