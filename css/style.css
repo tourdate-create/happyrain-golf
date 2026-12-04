@@ -1383,6 +1383,15 @@ body.nav-open .mobile-nav { opacity: 1; visibility: visible; transform: none; }
   align-items: start;
 }
 .optional-grid .map-card-link { aspect-ratio: 905 / 1280; }
+/* sydney sights gallery */
+.sights-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: clamp(16px, 2vw, 26px);
+  align-items: start;
+}
+.sights-grid .map-card-link { aspect-ratio: 4 / 3; }
+
 .optional-note {
   margin-top: 20px;
   padding-left: 18px;
@@ -1591,6 +1600,7 @@ body.nav-open .mobile-nav { opacity: 1; visibility: visible; transform: none; }
   .why-grid { grid-template-columns: 1fr; }
   .course-grid { grid-template-columns: 1fr; }
   .map-grid { grid-template-columns: 1fr; }
+  .sights-grid { grid-template-columns: 1fr; }
   .factbar-inner { grid-template-columns: 1fr; }
   .factbar-item { border-left: 0; border-top: 1px solid var(--line); padding-left: 0; padding: 16px 0; }
   .factbar-item:first-child { border-top: 0; }
