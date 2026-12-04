@@ -1383,6 +1383,14 @@ body.nav-open .mobile-nav { opacity: 1; visibility: visible; transform: none; }
   align-items: start;
 }
 .optional-grid .map-card-link { aspect-ratio: 905 / 1280; }
+/* goldcoast 9d brochure guide (세로 브로셔 3장) */
+.brochure-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(16px, 2vw, 24px);
+  align-items: start;
+}
+.brochure-grid .map-card-link { aspect-ratio: 904 / 1280; }
 /* sydney sights gallery */
 .sights-grid {
   display: grid;
@@ -1623,6 +1631,7 @@ body.nav-open .mobile-nav { opacity: 1; visibility: visible; transform: none; }
   .footer-top { grid-template-columns: 1fr 1fr; }
   .footer-brand { grid-column: 1 / -1; }
   .optional-grid { grid-template-columns: 1fr; }
+  .brochure-grid { grid-template-columns: repeat(2, 1fr); }
   .tour-card--wide { grid-template-columns: 1fr; }
   .tour-card--wide .tour-card-media { aspect-ratio: 16 / 10; height: auto; min-height: 0; }
   .longstay-terms { grid-template-columns: 1fr; }
@@ -1670,6 +1679,7 @@ body.nav-open .mobile-nav { opacity: 1; visibility: visible; transform: none; }
   .course-grid { grid-template-columns: 1fr; }
   .map-grid { grid-template-columns: 1fr; }
   .sights-grid { grid-template-columns: 1fr; }
+  .brochure-grid { grid-template-columns: 1fr; }
   .course-grid--two { grid-template-columns: 1fr; }
   .dining-grid { grid-template-columns: 1fr; }
   .factbar-inner { grid-template-columns: 1fr; }
