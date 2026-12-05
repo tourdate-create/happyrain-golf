@@ -152,6 +152,45 @@
     return item.media_type === 'video' || /\.(mp4|webm|mov|m4v)(\?|$)/i.test(item.media_url || '');
   }
 
+  /* ---------------- 정렬 ----------------
+     '호주' 탭에서는 골프장 사진을 먼저 보여 줍니다.
+     0순위: 호주 골프장 사진 · 1순위: 호주 골프 라운딩 영상 · 2순위: 그 밖의 항목(최신순) */
+
+  var GOLF_TITLE = /(골프|GOLF|코스|홀|링크스|라운딩|PINES|FAIRWAY)/i;
+  var NON_COURSE_TITLE = /(볼거리|즐길거리|리조트|호텔|숙소)/;
+
+  function isGolfCourseImage(item) {
+    if (item.category !== '호주' || isVideo(item)) return false;
+    var title = String(item.title || '');
+    if (NON_COURSE_TITLE.test(title)) return false;
+    return GOLF_TITLE.test(title);
+  }
+
+  function isGolfRoundVideo(item) {
+    if (item.category !== '호주' || !isVideo(item)) return false;
+    var title = String(item.title || '');
+    if (NON_COURSE_TITLE.test(title)) return false;
+    return GOLF_TITLE.test(title);
+  }
+
+  function auSortRank(item) {
+    if (item.category !== '호주') return 2;
+    if (isGolfCourseImage(item)) return 0;
+    if (isGolfRoundVideo(item)) return 1;
+    return 2;
+  }
+
+  /* 같은 순위 안에서는 최신순(created_at 내림차순)을 유지합니다.
+     '전체' 탭은 카테고리가 섞여 있으므로 기존처럼 최신순 그대로 둡니다. */
+  function sortForFilter(items, filter) {
+    if (filter !== '호주') return items;
+    return items.slice().sort(function (a, b) {
+      var diff = auSortRank(a) - auSortRank(b);
+      if (diff) return diff;
+      return new Date(b.created_at).getTime() - new Date(a.created_at).getTime();
+    });
+  }
+
   function svgIcon(kind) {
     if (kind === 'video') {
       return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="6" width="12" height="12" rx="2"/><path d="M15 10l6-3v10l-6-3z"/></svg>';
@@ -206,9 +245,9 @@
     grid.textContent = '';
     state.lightboxList = [];
 
-    var visible = state.items.filter(function (item) {
+    var visible = sortForFilter(state.items.filter(function (item) {
       return state.filter === '전체' || item.category === state.filter;
-    });
+    }), state.filter);
     state.visible = visible;
 
     if (!visible.length) {
