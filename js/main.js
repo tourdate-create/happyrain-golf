@@ -1,4 +1,4 @@
-/* 해피레인 골프 투어 — site interactions */
+/* 해피레인 투어 & 골프 — site interactions */
 (function () {
   'use strict';
 

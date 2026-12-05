@@ -1,4 +1,4 @@
-/* 해피레인 골프 투어 — Gallery
+/* 해피레인 투어 & 골프 — Gallery
    Supabase Storage + REST (no external libraries) */
 (function () {
   'use strict';
@@ -251,7 +251,7 @@
         media.setAttribute('aria-label', (item.title || '사진') + ' 크게 보기');
         var img = document.createElement('img');
         img.src = item.media_url;
-        img.alt = item.title || '해피레인 골프 투어 라운딩 사진';
+        img.alt = item.title || '해피레인 투어 & 골프 라운딩 사진';
         img.loading = 'lazy';
         img.width = 1200;
         img.height = 900;
@@ -379,7 +379,7 @@
     if (!item) return;
     var img = $('lightboxImg');
     img.src = item.media_url;
-    img.alt = item.title || '해피레인 골프 투어 라운딩 사진';
+    img.alt = item.title || '해피레인 투어 & 골프 라운딩 사진';
     $('lightboxTitle').textContent = item.title || '';
     $('lightboxCategory').textContent = (item.category || '') + (item.created_at ? ' · ' + formatDate(item.created_at) : '');
     var single = state.lightboxList.length < 2;
