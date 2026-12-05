@@ -1595,12 +1595,89 @@ body.nav-open .mobile-nav { opacity: 1; visibility: visible; transform: none; }
 .dining-card a:hover { color: var(--emerald-dark); border-bottom-color: var(--emerald-dark); }
 .dining-card--wide { grid-column: 1 / -1; }
 
+/* full-width banner card (tall copy beside a landscape photo) */
+.tour-card--banner { display: block; }
+.tour-card--banner .tour-card-media { aspect-ratio: 21 / 9; height: auto; min-height: 0; }
+.tour-card--banner .tour-card-body { padding: clamp(26px, 3vw, 40px); }
+.tour-card--banner .tour-card-body p { max-width: 800px; }
+.tour-card--banner .at-facts { max-width: 900px; }
+
+/* ---------- Australia travel (australia-travel.html) ---------- */
+.at-facts {
+  display: grid;
+  gap: 7px;
+  margin: 18px 0 22px;
+  padding-top: 15px;
+  border-top: 1px solid var(--line);
+}
+.at-facts > div {
+  display: grid;
+  grid-template-columns: 62px minmax(0, 1fr);
+  gap: 10px;
+  align-items: baseline;
+}
+.at-facts dt {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold-strong);
+}
+.at-facts dd {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.75;
+  color: var(--muted);
+}
+.section--mint .at-facts { border-top-color: rgba(16, 48, 38, 0.12); }
+
+.at-region-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(18px, 2.4vw, 28px);
+  align-items: stretch;
+}
+.at-region-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--white);
+  border: 1px solid var(--line);
+}
+.at-region-card figure {
+  margin: 0;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--mint-50);
+}
+.at-region-card figure img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.at-region-card .body { padding: clamp(22px, 2.4vw, 30px); }
+.at-region-card h3 { font-size: 1.16rem; margin-bottom: 10px; }
+.at-region-card p { font-size: 0.89rem; color: var(--muted); line-height: 1.85; }
+.at-region-card .check-list li { font-size: 0.84rem; }
+
 /* ---------- Responsive ---------- */
 @media (max-width: 1080px) {
   .nav { gap: 24px; }
   .header-cta { display: none; }
   .why-grid { grid-template-columns: repeat(2, 1fr); }
   .course-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* six menu items must stay on one line as the viewport narrows */
+@media (max-width: 1180px) {
+  .header-cta { display: none; }
+  .header-actions { gap: 16px; }
+  .nav { gap: 22px; }
+}
+
+@media (max-width: 980px) {
+  .nav { gap: 15px; }
+  .nav a { font-size: 0.88rem; }
+  .header-phone { font-size: 0.94rem; gap: 6px; }
 }
 
 @media (max-width: 900px) {
@@ -1636,6 +1713,8 @@ body.nav-open .mobile-nav { opacity: 1; visibility: visible; transform: none; }
   .tour-card--wide .tour-card-media { aspect-ratio: 16 / 10; height: auto; min-height: 0; }
   .longstay-terms { grid-template-columns: 1fr; }
   .longstay-contact { grid-template-columns: 1fr; }
+  .at-region-grid { grid-template-columns: 1fr; }
+  .tour-card--banner .tour-card-media { aspect-ratio: 16 / 10; }
 }
 
 @media (max-width: 640px) {
@@ -1698,6 +1777,7 @@ body.nav-open .mobile-nav { opacity: 1; visibility: visible; transform: none; }
   .footer-top { grid-template-columns: 1fr; gap: 32px; }
   .footer-bottom { flex-direction: column; }
   .contact-phone { font-size: 1.75rem; }
+  .at-facts > div { grid-template-columns: 54px minmax(0, 1fr); gap: 8px; }
   .contact::before, .contact::after { display: none; }
   .page-hero { min-height: 480px; padding-bottom: 48px; }
   .section-head--center { text-align: left; }
