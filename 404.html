@@ -13,6 +13,52 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="해피레인 골프 투어 홈">
+        <span class="brand-mark" aria-hidden="true">HR</span>
+        <span class="brand-text">
+          <span class="brand-name">해피레인 골프 투어</span>
+          <span class="brand-sub">Happy Rain Golf Tour</span>
+        </span>
+      </a>
+      <nav class="nav" aria-label="주요 메뉴">
+        <a href="australia.html">호주 골프</a>
+        <a href="australia-travel.html">호주 여행</a>
+        <a href="newzealand.html">뉴질랜드 골프</a>
+        <a href="gallery.html">갤러리</a>
+        <a href="index.html#why">회사 소개</a>
+        <a href="index.html#process">상담 절차</a>
+      </nav>
+      <div class="header-actions">
+        <a class="header-phone" href="tel:010-8882-2001">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 4.5C4 3.7 4.7 3 5.5 3h2.2c.7 0 1.3.5 1.5 1.2l.8 3c.1.6-.1 1.2-.6 1.5l-1.4.9a13 13 0 0 0 6.4 6.4l.9-1.4c.3-.5.9-.7 1.5-.6l3 .8c.7.2 1.2.8 1.2 1.5v2.2c0 .8-.7 1.5-1.5 1.5H19C10.7 20 4 13.3 4 5.5v-1z"/></svg>
+          010-8882-2001
+        </a>
+        <a class="header-cta" href="index.html#contact">맞춤 견적 문의</a>
+        <button class="nav-toggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mobileNav">
+          <span aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-nav" id="mobileNav" aria-hidden="true">
+    <ul>
+      <li><a class="mobile-link" href="australia.html">호주 골프 투어 <small>Australia</small></a></li>
+      <li><a class="mobile-link" href="australia-travel.html">호주 여행 <small>Australia Travel</small></a></li>
+      <li><a class="mobile-link" href="newzealand.html">뉴질랜드 골프 투어 <small>New Zealand</small></a></li>
+      <li><a class="mobile-link" href="gallery.html">갤러리 <small>Gallery</small></a></li>
+      <li><a class="mobile-link" href="index.html#why">회사 소개 <small>About Us</small></a></li>
+      <li><a class="mobile-link" href="index.html#process">상담 절차 <small>Process</small></a></li>
+    </ul>
+    <div class="mobile-nav-foot">
+      <a class="btn btn--gold" href="tel:010-8882-2001">전화 상담 010-8882-2001</a>
+      <a class="btn btn--outline-light" href="mailto:tourdate@nate.com">이메일로 문의하기</a>
+      <p>호주·뉴질랜드 골프 전문, 해피레인 골프 투어</p>
+    </div>
+  </div>
+
   <main id="main">
     <section class="page-hero" style="min-height: 100svh; align-items: center;">
       <div class="page-hero-inner" style="text-align: center;">
@@ -29,6 +75,16 @@
   </main>
   <footer class="site-footer">
     <div class="shell">
+      <div class="footer-col" style="padding-bottom: 26px;">
+        <h4>바로가기</h4>
+        <ul style="display: flex; flex-wrap: wrap; gap: 10px 28px;">
+          <li><a href="index.html">홈</a></li>
+          <li><a href="australia.html">호주 골프 투어</a></li>
+          <li><a href="australia-travel.html">호주 여행</a></li>
+          <li><a href="newzealand.html">뉴질랜드 골프 투어</a></li>
+          <li><a href="gallery.html">갤러리</a></li>
+        </ul>
+      </div>
       <div class="footer-legal" style="padding-top: 0;">
         <p>해피레인 골프 투어 · 대표 이서우 · 종합여행업 · 관광사업자 등록번호 제 2022-000015호 · 통신판매업신고번호 제2023-고양일산동-0905호 · 여행공제보험가입</p>
       </div>
