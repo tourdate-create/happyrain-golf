@@ -4,7 +4,7 @@
    ========================================================= */
 
 /* ---------- Page hero tweak ---------- */
-.page-hero--gallery .hero-media img { object-position: center 60%; }
+.page-hero--gallery .hero-media img { object-position: center 15%; }
 
 /* ---------- Toolbar ---------- */
 .gallery-section { padding-top: clamp(48px, 6vw, 84px); }
