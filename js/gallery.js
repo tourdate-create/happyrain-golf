@@ -212,6 +212,7 @@
       state.items = Array.isArray(rows) ? rows : [];
       render();
       renderManage();
+      if (filterFromHash()) scrollToVideoCorner(true);
     }).catch(function () {
       state.items = [];
       renderLoadError();
@@ -221,6 +222,10 @@
   function renderLoadError() {
     var grid = $('galleryGrid');
     if (!grid) return;
+    var videoCorner = $('videoCorner');
+    if (videoCorner) videoCorner.hidden = true;
+    var photoCorner = $('photoCorner');
+    if (photoCorner) photoCorner.hidden = false;
     grid.setAttribute('aria-busy', 'false');
     grid.textContent = '';
     var box = document.createElement('div');
@@ -236,108 +241,153 @@
     if (count) count.textContent = '';
   }
 
-  function render() {
-    var grid = $('galleryGrid');
-    var count = $('galleryCount');
-    if (!grid) return;
+  function buildEmpty(title, text) {
+    var empty = document.createElement('div');
+    empty.className = 'gallery-empty';
+    var b = document.createElement('b');
+    b.textContent = title;
+    var p = document.createElement('p');
+    p.textContent = text;
+    empty.appendChild(b);
+    empty.appendChild(p);
+    return empty;
+  }
 
-    grid.setAttribute('aria-busy', 'false');
-    grid.textContent = '';
-    state.lightboxList = [];
+  /* 카드 한 장을 만듭니다. 사진 코너와 동영상 코너가 같은 모양을 씁니다. */
+  function buildCard(item) {
+    var video = isVideo(item);
+    var card = document.createElement('figure');
+    card.className = 'gallery-card' + (video ? ' is-video' : '');
+    card.setAttribute('data-id', item.id);
 
-    var visible = sortForFilter(state.items.filter(function (item) {
-      return state.filter === '전체' || item.category === state.filter;
-    }), state.filter);
-    state.visible = visible;
-
-    if (!visible.length) {
-      var empty = document.createElement('div');
-      empty.className = 'gallery-empty';
-      var b = document.createElement('b');
-      b.textContent = state.items.length ? '이 카테고리에는 아직 사진이 없습니다' : '아직 올라온 사진이 없습니다';
-      var p = document.createElement('p');
-      p.textContent = state.items.length
-        ? '다른 카테고리를 선택해 보세요.'
-        : '대표님이 사진과 영상을 올리면 이 화면에 바로 표시됩니다.';
-      empty.appendChild(b);
-      empty.appendChild(p);
-      grid.appendChild(empty);
-      if (count) count.textContent = '총 0장';
-      return;
+    var media;
+    if (video) {
+      media = document.createElement('div');
+      media.className = 'gallery-card-media';
+      var vid = document.createElement('video');
+      vid.src = item.media_url;
+      vid.controls = true;
+      vid.playsInline = true;
+      vid.preload = 'metadata';
+      vid.setAttribute('playsinline', '');
+      media.appendChild(vid);
+    } else {
+      media = document.createElement('button');
+      media.type = 'button';
+      media.className = 'gallery-card-media';
+      media.setAttribute('aria-label', (item.title || '사진') + ' 크게 보기');
+      var img = document.createElement('img');
+      img.src = item.media_url;
+      img.alt = item.title || '해피레인 투어 & 골프 라운딩 사진';
+      img.loading = 'lazy';
+      img.width = 1200;
+      img.height = 900;
+      media.appendChild(img);
+      media.addEventListener('click', function () { openLightbox(item.id); });
     }
 
-    visible.forEach(function (item) {
-      var video = isVideo(item);
-      var card = document.createElement('figure');
-      card.className = 'gallery-card' + (video ? ' is-video' : '');
-      card.setAttribute('data-id', item.id);
+    var badge = document.createElement('span');
+    badge.className = 'card-type';
+    badge.innerHTML = svgIcon(video ? 'video' : 'image') + (video ? '영상' : '사진');
+    media.appendChild(badge);
 
-      var media;
-      if (video) {
-        media = document.createElement('div');
-        media.className = 'gallery-card-media';
-        var vid = document.createElement('video');
-        vid.src = item.media_url;
-        vid.controls = true;
-        vid.playsInline = true;
-        vid.preload = 'metadata';
-        vid.setAttribute('playsinline', '');
-        media.appendChild(vid);
+    if (state.session) {
+      card.appendChild(buildDeleteButton(item, '카드'));
+    }
+
+    var body = document.createElement('figcaption');
+    body.className = 'gallery-card-body';
+    var h3 = document.createElement('h3');
+    h3.textContent = item.title || '제목 없음';
+    var meta = document.createElement('div');
+    meta.className = 'gallery-card-meta';
+    var cat = document.createElement('span');
+    cat.textContent = item.category || '';
+    var dot = document.createElement('span');
+    dot.className = 'dot';
+    dot.setAttribute('aria-hidden', 'true');
+    var date = document.createElement('span');
+    date.textContent = formatDate(item.created_at);
+    meta.appendChild(cat);
+    meta.appendChild(dot);
+    meta.appendChild(date);
+    body.appendChild(h3);
+    body.appendChild(meta);
+
+    card.appendChild(media);
+    card.appendChild(body);
+      return card;
+  }
+
+  function render() {
+    var grid = $('galleryGrid');
+    var videoGrid = $('videoGrid');
+    var photoCorner = $('photoCorner');
+    var videoCorner = $('videoCorner');
+    var count = $('galleryCount');
+    if (!grid || !videoGrid || !photoCorner || !videoCorner) return;
+
+    grid.setAttribute('aria-busy', 'false');
+    videoGrid.setAttribute('aria-busy', 'false');
+    grid.textContent = '';
+    videoGrid.textContent = '';
+
+    var base;
+    if (state.filter === '동영상') {
+      /* '동영상' 필터는 카테고리를 가리지 않고 영상만 모읍니다. */
+      base = state.items.slice();
+    } else {
+      base = state.items.filter(function (item) {
+        return state.filter === '전체' || item.category === state.filter;
+      });
+    }
+    /* '호주' 탭 정렬은 사진·동영상 각 코너 안에서 그대로 유지됩니다. */
+    base = sortForFilter(base, state.filter);
+
+    var photos = base.filter(function (item) { return !isVideo(item); });
+    var videos = base.filter(isVideo);
+
+    state.visible = base;
+    state.photoVisible = photos;
+    state.videoVisible = videos;
+    state.lightboxList = photos.slice();
+    state.lightboxIndex = 0;
+
+    var viewingVideosOnly = state.filter === '동영상';
+
+    /* 현장 사진 코너 — '동영상' 필터에서는 숨기고,
+       사진이 없이 영상만 있는 경우에도 빈 칸을 남기지 않습니다. */
+    var showPhotoCorner = !viewingVideosOnly && (photos.length > 0 || videos.length === 0);
+    photoCorner.hidden = !showPhotoCorner;
+    if (showPhotoCorner) {
+      if (photos.length) {
+        photos.forEach(function (item) { grid.appendChild(buildCard(item)); });
       } else {
-        media = document.createElement('button');
-        media.type = 'button';
-        media.className = 'gallery-card-media';
-        media.setAttribute('aria-label', (item.title || '사진') + ' 크게 보기');
-        var img = document.createElement('img');
-        img.src = item.media_url;
-        img.alt = item.title || '해피레인 투어 & 골프 라운딩 사진';
-        img.loading = 'lazy';
-        img.width = 1200;
-        img.height = 900;
-        media.appendChild(img);
-        media.addEventListener('click', function () { openLightbox(item.id); });
+        grid.appendChild(buildEmpty(
+          state.items.length ? '이 카테고리에는 아직 사진이나 영상이 없습니다' : '아직 올라온 사진이나 영상이 없습니다',
+          state.items.length ? '다른 카테고리를 선택해 보세요.' : '대표님이 사진과 동영상을 올리면 이 화면에 바로 표시됩니다.'
+        ));
       }
+    }
 
-      var badge = document.createElement('span');
-      badge.className = 'card-type';
-      badge.innerHTML = svgIcon(video ? 'video' : 'image') + (video ? '영상' : '사진');
-      media.appendChild(badge);
-
-      if (state.session) {
-        card.appendChild(buildDeleteButton(item, '카드'));
+    /* 현장 동영상 코너 — 영상이 있을 때만 보이고, '동영상' 필터에서는 늘 보입니다. */
+    var showVideoCorner = videos.length > 0 || viewingVideosOnly;
+    videoCorner.hidden = !showVideoCorner;
+    var badge = $('videoCountBadge');
+    if (badge) badge.textContent = '영상 ' + videos.length + '개';
+    if (showVideoCorner) {
+      if (videos.length) {
+        videos.forEach(function (item) { videoGrid.appendChild(buildCard(item)); });
+      } else {
+        videoGrid.appendChild(buildEmpty('아직 올라온 동영상이 없습니다', '대표님이 동영상을 올리면 이 코너에 모아 보여 드립니다.'));
       }
-
-      var body = document.createElement('figcaption');
-      body.className = 'gallery-card-body';
-      var h3 = document.createElement('h3');
-      h3.textContent = item.title || '제목 없음';
-      var meta = document.createElement('div');
-      meta.className = 'gallery-card-meta';
-      var cat = document.createElement('span');
-      cat.textContent = item.category || '';
-      var dot = document.createElement('span');
-      dot.className = 'dot';
-      dot.setAttribute('aria-hidden', 'true');
-      var date = document.createElement('span');
-      date.textContent = formatDate(item.created_at);
-      meta.appendChild(cat);
-      meta.appendChild(dot);
-      meta.appendChild(date);
-      body.appendChild(h3);
-      body.appendChild(meta);
-
-      card.appendChild(media);
-      card.appendChild(body);
-      grid.appendChild(card);
-    });
+    }
 
     if (count) {
-      var videos = visible.filter(isVideo).length;
-      var photos = visible.length - videos;
       var parts = [];
-      if (photos) parts.push('사진 ' + photos + '장');
-      if (videos) parts.push('영상 ' + videos + '개');
-      count.textContent = parts.join(' · ');
+      if (showPhotoCorner && photos.length) parts.push('사진 ' + photos.length + '장');
+      if (videos.length) parts.push('영상 ' + videos.length + '개');
+      count.textContent = parts.length ? parts.join(' · ') : '사진 0장 · 영상 0개';
     }
   }
 
@@ -400,8 +450,10 @@
   /* ---------------- lightbox ---------------- */
 
   function openLightbox(id) {
-    var pool = state.visible.length ? state.visible : state.items;
-    state.lightboxList = pool.filter(function (i) { return !isVideo(i); });
+    if (!state.lightboxList.length) {
+      var pool = state.visible.length ? state.visible : state.items;
+      state.lightboxList = pool.filter(function (i) { return !isVideo(i); });
+    }
     var index = state.lightboxList.findIndex(function (i) { return i.id === id; });
     if (index < 0) return;
     state.lightboxIndex = index;
@@ -793,6 +845,49 @@
     });
   }
 
+  /* gallery.html#videos 로 들어오면 '동영상' 필터가 켜집니다. */
+  function filterFromHash() {
+    var hash = String(window.location.hash || '').toLowerCase();
+    return (hash === '#videos' || hash === '#video') ? '동영상' : '';
+  }
+
+  function scrollToVideoCorner(settle) {
+    var corner = $('videoCorner');
+    if (!corner || corner.hidden) return;
+    corner.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (!settle) return;
+    /* 폰트·영상이 늦게 자리 잡으면 목표 위치가 밀리므로 두어 번 맞춰 줍니다. */
+    var tries = 0;
+    (function align() {
+      window.setTimeout(function () {
+        if (corner.hidden) return;
+        tries += 1;
+        var top = corner.getBoundingClientRect().top;
+        if (Math.abs(top - 84) > 10 && tries < 4) {
+          corner.scrollIntoView({ behavior: 'auto', block: 'start' });
+          align();
+        }
+      }, 800);
+    })();
+  }
+
+  function revealVideoCorner() {
+    var corner = $('videoCorner');
+    if (!corner || corner.hidden) return;
+    var top = corner.getBoundingClientRect().top;
+    if (top < 84 || top > window.innerHeight) scrollToVideoCorner();
+  }
+
+  /* 필터에 맞춰 주소의 해시도 맞춰 둡니다(뒤로가기 기록은 건드리지 않음). */
+  function syncHashWithFilter() {
+    var wants = state.filter === '동영상';
+    var has = filterFromHash() !== '';
+    if (wants === has) return;
+    try {
+      window.history.replaceState(null, '', wants ? '#videos' : window.location.pathname + window.location.search);
+    } catch (e) { /* ignore */ }
+  }
+
   /* ---------------- wiring ---------------- */
 
   function init() {
@@ -806,6 +901,7 @@
       setStatus('uploadStatus', (state.session.email || 'tourdate@nate.com') + ' 계정으로 로그인되어 있습니다.', 'info');
     }
 
+    if (filterFromHash()) state.filter = '동영상';
     loadItems();
     syncFilterButtons();
 
@@ -814,7 +910,18 @@
         state.filter = btn.getAttribute('data-filter');
         syncFilterButtons();
         render();
+        syncHashWithFilter();
+        if (state.filter === '동영상') revealVideoCorner();
       });
+    });
+
+    window.addEventListener('hashchange', function () {
+      var wanted = filterFromHash() || (state.filter === '동영상' ? '전체' : '');
+      if (!wanted || wanted === state.filter) return;
+      state.filter = wanted;
+      syncFilterButtons();
+      render();
+      if (wanted === '동영상') scrollToVideoCorner(true);
     });
 
     $('adminOpen').addEventListener('click', openAdmin);
