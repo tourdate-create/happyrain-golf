@@ -104,6 +104,10 @@
             <button class="filter-btn" type="button" data-filter="전체" aria-pressed="true">전체</button>
             <button class="filter-btn" type="button" data-filter="호주" aria-pressed="false">호주</button>
             <button class="filter-btn" type="button" data-filter="뉴질랜드" aria-pressed="false">뉴질랜드</button>
+            <button class="filter-btn filter-btn--video" type="button" data-filter="동영상" aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="6" width="12" height="12" rx="2"/><path d="M15 10l6-3v10l-6-3z"/></svg>
+              동영상
+            </button>
           </div>
           <button class="btn btn--outline-dark" type="button" id="adminOpen">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
@@ -113,11 +117,22 @@
 
         <p class="gallery-count" id="galleryCount" aria-live="polite">불러오는 중…</p>
 
-        <div class="gallery-grid" id="galleryGrid" aria-busy="true">
-          <div class="skeleton"></div>
-          <div class="skeleton"></div>
-          <div class="skeleton"></div>
-        </div>
+        <section class="gallery-corner" id="photoCorner" aria-label="현장 사진">
+          <div class="gallery-grid" id="galleryGrid" aria-busy="true">
+            <div class="skeleton"></div>
+            <div class="skeleton"></div>
+            <div class="skeleton"></div>
+          </div>
+        </section>
+
+        <section class="gallery-corner gallery-corner--videos" id="videoCorner" aria-labelledby="videoCornerTitle" hidden>
+          <div class="corner-head">
+            <p class="corner-eyebrow">Field Videos</p>
+            <h2 class="corner-title" id="videoCornerTitle">현장 동영상</h2>
+            <span class="corner-badge" id="videoCountBadge">영상 0개</span>
+          </div>
+          <div class="gallery-grid gallery-grid--videos" id="videoGrid" aria-busy="true"></div>
+        </section>
 
         <p class="field-note" style="margin-top:28px">
           사진과 영상은 해피레인 대표 계정으로만 올릴 수 있습니다. 촬영한 사진을 보내주시면 직접 정리해 드립니다.
