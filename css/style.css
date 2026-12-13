@@ -2093,6 +2093,8 @@ body.nav-open .mobile-nav { opacity: 1; visibility: visible; transform: none; }
   .prep-table,
   .prep-table--regions { min-width: 0; display: block; }
   .prep-table caption {
+    display: block;
+    width: auto;
     padding: 0 0 12px;
     border-bottom: 0;
     font-size: 0.78rem;
