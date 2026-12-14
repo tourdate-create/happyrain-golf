@@ -1,0 +1,241 @@
+/* 해피레인 투어 & 골프 — 페이지 내 상품 검색 + 메인 통합 검색
+   (2026-12-14) australia.html · newzealand.html · index.html */
+(function () {
+  'use strict';
+
+  /* ---------- 통합 검색 인덱스 ---------- */
+  var INDEX = [
+    { p: '호주 골프', t: '시드니 명문 링크스 골프 5박 7일', href: 'australia.html#sydney',
+      k: '시드니 sydney 세인트마이클스 더코스트 더 코스트 무어파크 링크스 5박7일 하버 본다이' },
+    { p: '호주 골프', t: '골드코스트 골프 9일', href: 'australia.html#goldcoast-9d',
+      k: '골드코스트 goldcoast 9일 7박9일 90홀 18홀5회 리조트코스 생츄리코브 더파인스 브리즈번' },
+    { p: '호주 골프', t: '골드코스트 인터컨티넨탈 리조트 골프 한달살기', href: 'australia.html#longstay',
+      k: '골드코스트 한달살기 장기체류 리조트 인터컨티넨탈 생츄리코브 2주 3주 4주' },
+    { p: '호주 골프', t: '멜버른 샌드벨트 명문 골프 4박 6일 · 5박 7일', href: 'australia.html#melbourne',
+      k: '멜버른 melbourne 샌드벨트 로열멜버른 로열 멜버른 킹스턴히스 킹스턴 히스 빅토리아 메트로폴리탄 커먼웰스 야라야라 모닝턴 페닌슐라 문아 링크스 4박6일 5박7일' },
+    { p: '호주 골프', t: '케언즈 · 포트더글라스 · 해밀턴 아일랜드 열대 리조트 골프', href: 'australia.html#cairns',
+      k: '케언즈 cairns 포트더글라스 해밀턴아일랜드 열대 리조트 아일랜드 하프문베이 팔머시리프 4박6일 6박8일 8박10일' },
+    { p: '호주 골프', t: '태즈메이니아 세계 100대 링크스 골프 투어', href: 'australia.html#tasmania',
+      k: '태즈메이니아 tasmania 반부글 반부글듄스 로스트팜 케이프위컴 오션듄스 킹아일랜드 론세스턴 링크스 100대 5박7일 6박8일 8박10일' },
+    { p: '호주 골프', t: '애들레이드 남호주 샌드벨트 명문 골프 투어', href: 'australia.html#adelaide',
+      k: '애들레이드 adelaide 남호주 샌드벨트 로열애들레이드 그렌지 쿠용가 글레넬그 바로사밸리 4박6일 5박7일 6박8일' },
+    { p: '호주 골프', t: '브리즈번 · 선샤인코스트 명문 & 리조트 골프 투어', href: 'australia.html#brisbane-sunshine',
+      k: '브리즈번 brisbane 선샤인코스트 로열퀸즐랜드 더브리즈번 인두루필리 브룩워터 누사 누사스프링스 트윈워터스 펠리칸워터스 4박6일 5박7일 6박8일' },
+    { p: '호주 골프', t: '두 도시 연계 상품 (호주)', href: 'australia.html#combo',
+      k: '연계 콤보 두도시 두 도시 시드니 골드코스트 포트스테판 멜버른 애들레이드 태즈메이니아 맞춤조합' },
+    { p: '호주 골프', t: '포트스테판 · 시드니 골프 5박 7일', href: 'australia.html#portstephens',
+      k: '포트스테판 portstephens port stephens 마젠타쇼어스 더빈티지 시드니 5박7일 72홀 18홀4회' },
+    { p: '호주 골프', t: '골드코스트 · 시드니 골프 & 관광 7일', href: 'australia.html#goldcoast',
+      k: '골드코스트 시드니 관광 6박7일 골프관광 연계' },
+    { p: '호주 골프', t: '호주 골프 여행 준비 가이드 (시차 · ETA · 검역 · 수하물)', href: 'australia.html#prep-guide',
+      k: '준비 ETA 전자여행허가 검역 골프화 골프백 수하물 시차 복장 최적기 권역비교' },
+
+    { p: '뉴질랜드 골프', t: '북섬 명문 코스 & 온천 힐링 5박 7일', href: 'newzealand.html#north',
+      k: '북섬 north 오클랜드 로토루아 타우포 걸프하버 와이이라케이 킨로크 온천 힐링 5박7일 18홀3회' },
+    { p: '뉴질랜드 골프', t: '남섬 대자연 골프 6박 8일', href: 'newzealand.html#south',
+      k: '남섬 south 퀸스타운 queenstown 애로우타운 밀브룩 더힐스 잭스포인트 밀포드사운드 설산 호수 6박8일' },
+    { p: '뉴질랜드 골프', t: '남·북섬 세계 100대 골프 투어 10박 12일', href: 'newzealand.html#grand-12d',
+      k: '연계 남북섬 12일 10박12일 테아라이링스 카우리클리프 100대 126홀 오클랜드 퀸스타운' },
+    { p: '뉴질랜드 골프', t: '두 도시 연계 상품 · 맞춤 조합 가이드', href: 'newzealand.html#combo',
+      k: '연계 콤보 두도시 북섬 남섬 오클랜드 퀸스타운 로토루아 베이오브아일랜드 케리케리 맞춤조합' },
+    { p: '뉴질랜드 골프', t: '북섬과 남섬 지역 비교 & FAQ', href: 'newzealand.html#compare',
+      k: '비교 FAQ 자주묻는질문 시즌 비자 항공 렌탈' },
+
+    { p: '호주 여행', t: '시드니 BEST 콤보', href: 'australia-travel.html#combo',
+      k: '호주여행 시드니 콤보 자유여행' },
+    { p: '호주 여행', t: '시드니 일일투어', href: 'australia-travel.html#daytour',
+      k: '일일투어 블루마운틴 포트스테판 울런공 헌터밸리 스타라이트' },
+    { p: '호주 여행', t: '어트랙션 · 디너크루즈', href: 'australia-travel.html#attraction',
+      k: '어트랙션 디너크루즈 관광 상품' },
+    { p: '호주 여행', t: '호주 여행 준비 가이드', href: 'australia-travel.html#guide',
+      k: '호주여행 준비 가이드 일정' },
+
+    { p: '항공편 안내', t: '대한항공 호주·뉴질랜드 노선', href: 'flights.html#koreanair',
+      k: '대한항공 koreanair KE401 KE407 KE411 KE412 시드니 브리즈번 멜버른 오클랜드 직항' },
+    { p: '항공편 안내', t: '젯스타 노선과 운항 요일', href: 'flights.html#jetstar',
+      k: '젯스타 jetstar JQ 골드코스트 케언즈 저비용 노선' },
+    { p: '항공편 안내', t: '골프백 위탁 · 수하물 규정', href: 'flights.html#baggage',
+      k: '골프백 수하물 위탁 규정 무게 요금' },
+    { p: '항공편 안내', t: '항공편 안내 전체 보기', href: 'flights.html',
+      k: '항공 항공편 비행기 시간표 출발 도착' },
+
+    { p: '갤러리', t: '해피레인 현장 스토리', href: 'gallery.html',
+      k: '갤러리 사진 영상 현장 스토리 라운딩' },
+    { p: '명함', t: '모바일 명함', href: 'profile.html',
+      k: '명함 프로필 연락처 소개' },
+    { p: '회사 소개', t: '해피레인 투어 & 골프 소개', href: 'index.html#why',
+      k: '회사소개 해피레인 대표 이서우 여행사' },
+    { p: '상담 절차', t: '상담 절차와 맞춤 견적', href: 'index.html#process',
+      k: '상담 절차 견적 문의 진행' },
+    { p: '상담 문의', t: '1:1 맞춤 견적 문의', href: 'index.html#contact',
+      k: '상담 문의 전화 연락 견적 010-8882-2001' }
+  ];
+
+  function norm(s) {
+    return String(s || '').toLowerCase().replace(/[\s\u00a0]+/g, '');
+  }
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function tokens(q) {
+    return String(q || '').trim().toLowerCase().split(/[\s,]+/).filter(Boolean);
+  }
+
+  function search(q, limit) {
+    var tk = tokens(q).map(function (t) { return t.replace(/\s+/g, ''); });
+    if (!tk.length) return [];
+    var out = [];
+    INDEX.forEach(function (item) {
+      var hay = norm(item.t + ' ' + item.k + ' ' + item.p);
+      var hit = tk.every(function (t) { return hay.indexOf(t) !== -1; });
+      if (hit) out.push(item);
+    });
+    return out.slice(0, limit || out.length);
+  }
+
+  /* ---------- 페이지 내 상품 필터 ---------- */
+  function initPageSearch() {
+    var box = document.querySelector('[data-page-search]');
+    if (!box) return;
+
+    var input = box.querySelector('input[type="search"]') || box.querySelector('input');
+    var clearBtn = box.querySelector('[data-search-clear]');
+    var countEl = box.querySelector('[data-search-count]');
+    var xEl = box.querySelector('[data-search-xpage]');
+    if (!input || !countEl) return;
+
+    var groups = [].slice.call(document.querySelectorAll('[data-city-group]'));
+    var items = [].slice.call(document.querySelectorAll('[data-search-item]'));
+    var page = document.body.getAttribute('data-search-page') || '';
+    var label = page.indexOf('newzealand') === 0 ? '코너' : '상품';
+
+    function apply() {
+      var q = input.value.trim();
+      var tk = tokens(q).map(function (t) { return t.replace(/\s+/g, ''); });
+      var shown = 0;
+
+      items.forEach(function (el) {
+        var hay = norm(el.getAttribute('data-search') || '');
+        var hit = tk.every(function (t) { return hay.indexOf(t) !== -1; });
+        el.classList.toggle('is-filtered', !hit);
+        if (hit) shown += 1;
+      });
+
+      groups.forEach(function (g) {
+        var kids = g.querySelectorAll('[data-search-item]');
+        if (!kids.length) return;
+        var visible = 0;
+        for (var i = 0; i < kids.length; i += 1) {
+          if (!kids[i].classList.contains('is-filtered')) visible += 1;
+        }
+        g.classList.toggle('is-filtered', visible === 0);
+      });
+
+      if (!tk.length) {
+        countEl.innerHTML = '이 페이지 ' + label + ' <b>' + items.length + '</b>개 · 도시·골프장·상품명으로 검색해 보세요';
+        if (clearBtn) clearBtn.hidden = true;
+      } else {
+        countEl.innerHTML = '‘' + esc(q) + '’ 검색 결과 <b>' + shown + '</b>건'
+          + (shown ? ' / 전체 ' + items.length + '건' : '');
+        if (clearBtn) clearBtn.hidden = false;
+      }
+
+      if (!xEl) return;
+      var others = search(q, 12).filter(function (item) { return item.href.split('#')[0] !== page; }).slice(0, 4);
+      if (!others.length) {
+        xEl.hidden = true;
+        xEl.innerHTML = '';
+        return;
+      }
+      xEl.hidden = false;
+      xEl.innerHTML = others.map(function (item) {
+        return '<a href="' + item.href + '"><b>' + esc(item.p) + '</b> · ' + esc(item.t) + '</a>';
+      }).join('');
+    }
+
+    input.addEventListener('input', apply);
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        input.value = '';
+        apply();
+      }
+    });
+    if (clearBtn) {
+      clearBtn.addEventListener('click', function () {
+        input.value = '';
+        apply();
+        input.focus();
+      });
+    }
+    apply();
+  }
+
+  /* ---------- 메인 통합 검색 ---------- */
+  function initSiteSearch() {
+    var box = document.querySelector('[data-site-search]');
+    if (!box) return;
+
+    var form = box.querySelector('form');
+    var input = box.querySelector('input[type="search"]') || box.querySelector('input');
+    var results = box.querySelector('[data-site-results]');
+    var chips = box.querySelectorAll('[data-site-chip]');
+    if (!input || !results) return;
+
+    function render() {
+      var q = input.value.trim();
+      if (!q) {
+        results.hidden = true;
+        results.innerHTML = '';
+        return;
+      }
+      var hits = search(q, 8);
+      results.hidden = false;
+      if (!hits.length) {
+        results.innerHTML = '<p class="site-search-empty">‘' + esc(q) + '’에 맞는 상품을 찾지 못했습니다. '
+          + '<a href="tel:010-8882-2001">전화 상담 010-8882-2001</a>로 문의하시면 바로 안내해 드립니다.</p>';
+        return;
+      }
+      results.innerHTML = hits.map(function (item) {
+        return '<a href="' + item.href + '"><em style="font-style:normal">' + esc(item.t) + '</em>'
+          + '<span>' + esc(item.p) + '</span></a>';
+      }).join('');
+    }
+
+    input.addEventListener('input', render);
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        input.value = '';
+        render();
+      }
+    });
+    if (form) {
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var hits = search(input.value, 1);
+        if (hits.length) window.location.href = hits[0].href;
+        else render();
+      });
+    }
+    [].forEach.call(chips, function (chip) {
+      chip.addEventListener('click', function () {
+        input.value = chip.getAttribute('data-site-chip') || chip.textContent;
+        render();
+        input.focus();
+      });
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () {
+      initPageSearch();
+      initSiteSearch();
+    });
+  } else {
+    initPageSearch();
+    initSiteSearch();
+  }
+})();
