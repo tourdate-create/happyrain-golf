@@ -2536,6 +2536,11 @@ body.nav-open .mobile-nav { opacity: 1; visibility: visible; transform: none; }
 
 /* 검색으로 가려진 블록 */
 .is-filtered { display: none !important; }
+.city-section.is-filtered + .city-section {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
 
 /* ---------- 메인 통합 검색 ---------- */
 .site-search {
