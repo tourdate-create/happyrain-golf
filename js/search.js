@@ -41,6 +41,8 @@
     { p: '뉴질랜드 골프', t: '북섬과 남섬 지역 비교 & FAQ', href: 'newzealand.html#compare',
       k: '비교 FAQ 자주묻는질문 시즌 비자 항공 렌탈' },
 
+    { p: '호주 여행', t: '시드니 허니문 5박 7일 · 5성급 호텔 & 데이투어', href: 'australia-travel.html#honeymoon-5n7d',
+      k: '허니문 신혼 신혼여행 신혼부부 시드니 5박7일 5성급 5스타 호텔 데이투어 선셋 디너크루즈 쉐라톤 하이드파크 젯스타 블루마운틴 포트스테판' },
     { p: '호주 여행', t: '시드니 BEST 콤보', href: 'australia-travel.html#combo',
       k: '호주여행 시드니 콤보 자유여행' },
     { p: '호주 여행', t: '시드니 일일투어', href: 'australia-travel.html#daytour',
