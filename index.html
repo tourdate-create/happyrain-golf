@@ -145,6 +145,37 @@
       </div>
     </section>
 
+    <!-- 통합 검색 -->
+    <section class="site-search" data-site-search>
+      <div class="site-search-inner">
+        <div class="site-search-head">
+          <div>
+            <p class="eyebrow">Search</p>
+            <h2>가고 싶은 도시·골프장·상품을 바로 찾아보세요</h2>
+          </div>
+          <p>호주 골프 · 뉴질랜드 골프 · 호주 여행 · 항공편 · 갤러리를 한 번에 검색합니다.</p>
+        </div>
+        <form class="site-search-form" role="search" action="index.html" method="get">
+          <div class="tour-search-field">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.6 4.6"/></svg>
+            <input type="search" id="siteSearchInput" name="q" placeholder="도시·골프장·상품 검색 (예: 시드니, 퀸스타운, 항공편)" aria-label="사이트 통합 검색" autocomplete="off">
+          </div>
+          <button class="site-search-submit" type="submit">검색</button>
+        </form>
+        <ul class="site-search-chips">
+          <li><button type="button" data-site-chip="시드니">시드니</button></li>
+          <li><button type="button" data-site-chip="골드코스트">골드코스트</button></li>
+          <li><button type="button" data-site-chip="멜버른">멜버른</button></li>
+          <li><button type="button" data-site-chip="케언즈">케언즈</button></li>
+          <li><button type="button" data-site-chip="퀸스타운">퀸스타운</button></li>
+          <li><button type="button" data-site-chip="연계">두 도시 연계</button></li>
+          <li><button type="button" data-site-chip="항공편">항공편</button></li>
+          <li><button type="button" data-site-chip="갤러리">갤러리</button></li>
+        </ul>
+        <div class="site-search-results" data-site-results hidden></div>
+      </div>
+    </section>
+
     <!-- INTRO -->
     <section class="section">
       <div class="shell intro-grid">
@@ -860,5 +891,6 @@
   </footer>
 
   <script src="js/main.js" defer></script>
+  <script src="js/search.js" defer></script>
 </body>
 </html>
