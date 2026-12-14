@@ -2666,5 +2666,5 @@ body.nav-open .mobile-nav { opacity: 1; visibility: visible; transform: none; }
 /* ---------- 허니문 상품 CTA (australia-travel.html #honeymoon-5n7d) ---------- */
 .hm-cta-phone { white-space: nowrap; }
 @media (max-width: 640px) {
-  .hm-cta-phone { display: block; margin-top: 2px; }
+  .hm-cta.hm-cta { flex-direction: column; gap: 0; line-height: 1.4; padding-block: 11px; }
 }
