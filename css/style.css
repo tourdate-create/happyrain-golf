@@ -2252,6 +2252,7 @@ body.nav-open .mobile-nav { opacity: 1; visibility: visible; transform: none; }
   display: grid;
   gap: 16px;
 }
+.tour-tools-inner > * { min-width: 0; }
 
 /* 검색 필드 */
 .tour-search { display: grid; gap: 10px; }
@@ -2342,6 +2343,8 @@ body.nav-open .mobile-nav { opacity: 1; visibility: visible; transform: none; }
   gap: 14px;
   padding-top: 2px;
   border-top: 1px solid var(--line);
+  min-width: 0;
+  overflow: hidden;
 }
 .corner-nav-label {
   flex: none;
@@ -2361,6 +2364,7 @@ body.nav-open .mobile-nav { opacity: 1; visibility: visible; transform: none; }
   margin: 0;
   list-style: none;
   min-width: 0;
+  max-width: 100%;
 }
 .corner-nav-list a {
   display: inline-flex;
@@ -2630,10 +2634,12 @@ body.nav-open .mobile-nav { opacity: 1; visibility: visible; transform: none; }
   .corner-nav-list {
     flex-wrap: nowrap;
     overflow-x: auto;
+    width: 100%;
     padding: 10px 0 4px;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
   }
+  .tour-search-field { max-width: 100%; }
   .corner-nav-list::-webkit-scrollbar { display: none; }
   .combo-guide { grid-template-columns: 1fr; }
 }
