@@ -2676,3 +2676,68 @@ body.nav-open .mobile-nav { opacity: 1; visibility: visible; transform: none; }
   .hm-cta-actions { flex-direction: column; align-items: stretch; }
   .hm-cta.hm-cta { flex-direction: column; gap: 0; line-height: 1.4; padding-block: 11px; }
 }
+
+/* ---------- 카카오톡 채널 1:1 상담 ---------- */
+.btn--kakao {
+  background: #fee500;
+  border-color: #fee500;
+  color: #191919;
+  font-weight: 600;
+  box-shadow: 0 10px 24px rgba(254, 229, 0, 0.26);
+}
+.btn--kakao svg { width: 20px; height: 20px; color: #191919; }
+.btn--kakao:hover {
+  background: #ffe94d;
+  border-color: #ffe94d;
+  color: #191919;
+  box-shadow: 0 14px 28px rgba(254, 229, 0, 0.34);
+}
+
+.contact-kakao { margin-top: 18px; }
+.contact-panel .btn--kakao { margin-top: 12px; }
+
+.kakao-float {
+  position: fixed;
+  right: clamp(16px, 3vw, 32px);
+  bottom: clamp(16px, 3vw, 28px);
+  z-index: 80;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 54px;
+  padding: 0 22px 0 18px;
+  border-radius: 999px;
+  background: #fee500;
+  color: #191919;
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  box-shadow: 0 14px 30px rgba(7, 27, 21, 0.22), 0 2px 6px rgba(7, 27, 21, 0.14);
+  transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease), background 0.3s var(--ease);
+}
+.kakao-float svg { width: 24px; height: 24px; flex: none; }
+.kakao-float:hover {
+  transform: translateY(-2px);
+  background: #ffe94d;
+  box-shadow: 0 18px 34px rgba(7, 27, 21, 0.26);
+}
+.kakao-float:focus-visible { outline: 3px solid rgba(18, 121, 90, 0.5); outline-offset: 3px; }
+
+@media (max-width: 640px) {
+  .kakao-float {
+    right: 14px;
+    bottom: 16px;
+    width: 52px;
+    min-height: 52px;
+    padding: 0;
+    justify-content: center;
+  }
+  .kakao-float-text { display: none; }
+  .kakao-float svg { width: 26px; height: 26px; }
+  .contact-kakao { width: 100%; }
+}
+@media print {
+  .kakao-float { display: none; }
+}
