@@ -63,7 +63,8 @@
       "https://tourdate.tistory.com",
       "https://happyraingolf.blogspot.com",
       "https://www.youtube.com/@happyrain_australia",
-      "https://www.youtube.com/@happyrain_japan"
+      "https://www.youtube.com/@happyrain_japan",
+      "https://pf.kakao.com/_xbAxhDX"
     ]
   }
   </script>
@@ -275,6 +276,57 @@
     .qbtn--primary .qs { color: rgba(43, 30, 8, 0.78); }
     .qbtn--primary:active { background: linear-gradient(135deg, #f3dda9, #d4ad64); }
 
+    /* 카카오톡 1:1 상담 */
+    .kakao-cta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 60px;
+      margin: 0 0 28px;
+      padding: 12px 18px;
+      border-radius: 16px;
+      background: #fee500;
+      border: 1px solid #f5d800;
+      color: #191919;
+      box-shadow: 0 10px 24px rgba(254, 229, 0, 0.3);
+    }
+    .kakao-cta svg { width: 24px; height: 24px; flex: none; }
+    .kakao-cta .kakao-cta-txt { display: grid; gap: 2px; text-align: left; }
+    .kakao-cta .t { font-size: 15px; font-weight: 700; line-height: 1.2; }
+    .kakao-cta .d { font-size: 11px; line-height: 1.2; color: rgba(25, 25, 25, 0.7); }
+    .kakao-cta:active { transform: scale(0.99); background: #f7de00; }
+    @media (hover: hover) {
+      .kakao-cta:hover { background: #ffe94d; box-shadow: 0 12px 26px rgba(254, 229, 0, 0.36); }
+    }
+
+    .kakao-float {
+      position: fixed;
+      right: 16px;
+      bottom: 18px;
+      z-index: 80;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 50px;
+      padding: 0 16px;
+      border-radius: 999px;
+      background: #fee500;
+      color: #191919;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1;
+      box-shadow: 0 12px 26px rgba(10, 62, 45, 0.22);
+    }
+    .kakao-float svg { width: 22px; height: 22px; flex: none; }
+    @media (max-width: 420px) {
+      .kakao-float { width: 50px; padding: 0; }
+      .kakao-float-text { display: none; }
+      .kakao-float svg { width: 24px; height: 24px; }
+    }
+
     @media (hover: hover) {
       .qbtn:hover { border-color: rgba(23, 161, 115, 0.5); background: var(--mint-soft); box-shadow: 0 6px 18px rgba(10, 62, 45, 0.10); }
       .qbtn--primary:hover { border-color: rgba(178, 132, 47, 0.55); background: linear-gradient(135deg, #fdf0cd, #e8c477); box-shadow: 0 12px 26px rgba(178, 132, 47, 0.30); }
@@ -479,6 +531,14 @@
         </button>
       </nav>
 
+      <a class="kakao-cta" href="https://pf.kakao.com/_xbAxhDX/chat" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.9 3 2.8 6.3 2.8 10.4c0 2.6 1.7 4.9 4.3 6.4-.2.9-.7 2.7-.8 3.1-.1.5.2.6.6.4.5-.3 3.3-2.2 3.8-2.6.4.1.9.1 1.3.1 5.1 0 9.2-3.3 9.2-7.4S17.1 3 12 3Z"/></svg>
+        <span class="kakao-cta-txt">
+          <span class="t">카카오톡 1:1 상담</span>
+          <span class="d">톡으로 바로 물어보기</span>
+        </span>
+      </a>
+
       <section class="sec" aria-labelledby="site-h">
         <div class="sec-head">
           <h2 id="site-h">공식 홈페이지</h2>
@@ -648,5 +708,11 @@
       });
     })();
   </script>
+  <!-- 카카오톡 채널 1:1 상담 -->
+  <a class="kakao-float" href="https://pf.kakao.com/_xbAxhDX/chat" target="_blank" rel="noopener noreferrer" aria-label="카카오톡으로 1:1 상담하기">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.9 3 2.8 6.3 2.8 10.4c0 2.6 1.7 4.9 4.3 6.4-.2.9-.7 2.7-.8 3.1-.1.5.2.6.6.4.5-.3 3.3-2.2 3.8-2.6.4.1.9.1 1.3.1 5.1 0 9.2-3.3 9.2-7.4S17.1 3 12 3Z"/></svg>
+    <span class="kakao-float-text">카카오톡 상담</span>
+  </a>
+
 </body>
 </html>
