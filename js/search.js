@@ -1,5 +1,6 @@
 /* 해피레인 투어 & 골프 — 페이지 내 상품 검색 + 메인 통합 검색
-   (2026-12-14) australia.html · newzealand.html · index.html */
+   (2026-12-14) australia.html · newzealand.html · index.html
+   (2026-12-16) 시드니 토너먼트 명문·리조트 골프 항목 추가 */
 (function () {
   'use strict';
 
@@ -7,6 +8,8 @@
   var INDEX = [
     { p: '호주 골프', t: '시드니 명문 링크스 골프 5박 7일', href: 'australia.html#sydney',
       k: '시드니 sydney 세인트마이클스 더코스트 더 코스트 무어파크 링크스 5박7일 하버 본다이' },
+    { p: '호주 골프', t: '시드니 토너먼트 명문 & 리조트 골프 (4박 6일 · 5박 7일)', href: 'australia.html#sydney-tournament',
+      k: '시드니 토너먼트 뉴사우스웨일즈 뉴사우스웨일즈GC 라페루즈 더레이크스 더레이크스GC 이스트레이크스 더오스트레일리안 더 오스트레일리안 로즈베리 호주오픈 초청 라운딩 프라이빗 스톤커터스리지 트윈크릭스 트윈크릭스GCC 리버사이드오크스 캐타이 강거루 붕굴 36홀 롯지 리조트 4박6일 5박7일' },
     { p: '호주 골프', t: '골드코스트 골프 9일', href: 'australia.html#goldcoast-9d',
       k: '골드코스트 goldcoast 9일 7박9일 90홀 18홀5회 리조트코스 생츄리코브 더파인스 브리즈번' },
     { p: '호주 골프', t: '골드코스트 인터컨티넨탈 리조트 골프 한달살기', href: 'australia.html#longstay',
