@@ -70,4 +70,15 @@
   document.querySelectorAll('[data-year]').forEach(function (el) {
     el.textContent = String(new Date().getFullYear());
   });
+
+  /* Hash landing: realign after web fonts finish loading (cold deep links can drift) */
+  function settleHashLanding() {
+    if (!location.hash) return;
+    var target = document.getElementById(location.hash.slice(1));
+    if (target) target.scrollIntoView();
+  }
+  window.addEventListener('load', settleHashLanding);
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(function () { setTimeout(settleHashLanding, 120); });
+  }
 })();
