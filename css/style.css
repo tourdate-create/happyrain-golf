@@ -2746,3 +2746,38 @@ body.nav-open .mobile-nav { opacity: 1; visibility: visible; transform: none; }
 @media print {
   .kakao-float { display: none; }
 }
+
+/* =========================================================
+   호주 여행 — 도시별 바로가기 · 도시 구분 (2026-12-21)
+   australia-travel.html #sydney-travel / #melbourne-travel / #brisbane-nature
+   ========================================================= */
+.city-jump .tour-tools-inner { padding: 18px 0 14px; }
+.city-jump .corner-nav-list a.is-city {
+  border-color: rgba(18, 121, 90, 0.32);
+  background: var(--mint-50);
+  color: var(--green-800);
+  font-weight: 500;
+}
+.city-jump .corner-nav-list a.is-city::before { background: var(--emerald); }
+.city-jump .corner-nav-list a.is-city:hover,
+.city-jump .corner-nav-list a.is-city:focus-visible {
+  background: var(--emerald);
+  border-color: var(--emerald);
+  color: var(--ivory);
+}
+.city-jump .corner-nav-list a.is-cta {
+  border-color: rgba(154, 117, 48, 0.4);
+  background: var(--sun-100);
+  color: var(--gold-ink);
+}
+.city-jump .corner-nav-list a.is-cta:hover,
+.city-jump .corner-nav-list a.is-cta:focus-visible {
+  background: var(--gold-strong);
+  border-color: var(--gold-strong);
+  color: var(--ivory);
+}
+@media (max-width: 640px) {
+  .city-jump .tour-tools-inner { padding: 14px 0 12px; }
+  .city-jump .corner-nav-label { padding-top: 10px; }
+  .city-jump .corner-nav-list { padding: 10px 0 2px; }
+}
