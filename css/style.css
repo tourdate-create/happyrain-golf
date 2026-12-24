@@ -522,6 +522,7 @@ body.nav-open .mobile-nav { opacity: 1; visibility: visible; transform: none; }
   opacity: 0.65;
 }
 .page-hero .hero-eyebrow { max-width: none; }
+.hero h1 .hero-comma { color: #e05a2b; font-style: normal; }
 .hero h1 {
   color: var(--green-900);
   font-size: clamp(2.15rem, 5vw, 4rem);
