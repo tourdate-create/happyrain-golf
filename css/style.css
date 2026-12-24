@@ -521,6 +521,7 @@ body.nav-open .mobile-nav { opacity: 1; visibility: visible; transform: none; }
   background: currentColor;
   opacity: 0.65;
 }
+.page-hero .hero-eyebrow { max-width: none; }
 .hero h1 {
   color: var(--green-900);
   font-size: clamp(2.15rem, 5vw, 4rem);
@@ -1730,6 +1731,10 @@ body.nav-open .mobile-nav { opacity: 1; visibility: visible; transform: none; }
   .tour-card--banner .tour-card-media { aspect-ratio: 16 / 10; }
 }
 
+@media (max-width: 960px) and (min-width: 641px) {
+  .page-hero .hero-eyebrow { font-size: 0.8rem; letter-spacing: 0.16em; }
+}
+
 @media (max-width: 640px) {
   body { font-size: 0.96rem; }
   .shell, .hero-inner, .page-hero-inner, .hero-facts-inner, .factbar-inner {
@@ -1760,6 +1765,7 @@ body.nav-open .mobile-nav { opacity: 1; visibility: visible; transform: none; }
   }
   .hero-eyebrow { font-size: 0.6rem; letter-spacing: 0.2em; gap: 10px; }
   .hero-eyebrow::before { width: 22px; }
+  .page-hero .hero-eyebrow { font-size: 0.76rem; letter-spacing: 0.12em; gap: 8px; }
   .tour-region { font-size: 0.68rem; letter-spacing: 0.14em; line-height: 1.6; }
   .hero h1 { font-size: clamp(1.95rem, 8.6vw, 2.6rem); }
   .hero-actions .btn { flex: 1 1 100%; }
@@ -1802,6 +1808,7 @@ body.nav-open .mobile-nav { opacity: 1; visibility: visible; transform: none; }
 @media (max-width: 380px) {
   .hero h1 { font-size: 1.72rem; letter-spacing: -0.035em; }
   .hero-desc { font-size: 0.92rem; }
+  .page-hero .hero-eyebrow { font-size: 0.7rem; letter-spacing: 0.08em; }
   .shell, .hero-inner, .page-hero-inner, .hero-facts-inner, .factbar-inner, .header-inner {
     width: calc(100% - 36px);
   }
