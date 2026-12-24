@@ -522,7 +522,7 @@ body.nav-open .mobile-nav { opacity: 1; visibility: visible; transform: none; }
   opacity: 0.65;
 }
 .page-hero .hero-eyebrow { max-width: none; }
-.hero h1 .hero-lead { color: #e05a2b; }
+.hero h1 .hero-lead { color: var(--emerald); }
 .hero h1 {
   color: var(--green-900);
   font-size: clamp(2.15rem, 5vw, 4rem);
@@ -532,7 +532,7 @@ body.nav-open .mobile-nav { opacity: 1; visibility: visible; transform: none; }
 }
 .hero h1 em {
   font-style: normal;
-  color: var(--emerald);
+  color: #e05a2b;
 }
 .hero-desc {
   margin-top: 26px;
