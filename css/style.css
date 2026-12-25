@@ -1736,6 +1736,14 @@ body.nav-open .mobile-nav { opacity: 1; visibility: visible; transform: none; }
   .page-hero .hero-eyebrow { font-size: 0.8rem; letter-spacing: 0.16em; }
 }
 
+/* 호주 여행 — 도시 6곳(울룰루 추가) 히어로 eyebrow가 961~1150px에서 한 줄에 유지되도록 (2026-12-25) */
+@media (max-width: 1150px) and (min-width: 961px) {
+  .page-travel .page-hero .hero-eyebrow { font-size: 0.8rem; letter-spacing: 0.16em; }
+}
+@media (max-width: 767px) and (min-width: 600px) {
+  .page-travel .page-hero .hero-eyebrow { font-size: 0.70rem; letter-spacing: 0.08em; }
+}
+
 @media (max-width: 640px) {
   body { font-size: 0.96rem; }
   .shell, .hero-inner, .page-hero-inner, .hero-facts-inner, .factbar-inner {
@@ -2788,6 +2796,11 @@ body.nav-open .mobile-nav { opacity: 1; visibility: visible; transform: none; }
   .city-jump .tour-tools-inner { padding: 14px 0 12px; }
   .city-jump .corner-nav-label { padding-top: 10px; }
   .city-jump .corner-nav-list { padding: 10px 0 2px; }
+}
+/* 도시 코너 6곳 + 가이드·FAQ·문의가 PC 한 줄에 들어가도록 간격 보정 (2026-12-25) */
+@media (min-width: 901px) {
+  .city-jump .corner-nav-list { gap: 6px; }
+  .city-jump .corner-nav-list a { padding: 8px 10px; font-size: 0.76rem; }
 }
 
 /* =========================================================
