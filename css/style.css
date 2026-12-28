@@ -2932,3 +2932,28 @@ body.nav-open .mobile-nav { opacity: 1; visibility: visible; transform: none; }
   #south-island-travel .nz-photo-grid,
   #south-island-travel .nz-photo-grid--2 { grid-template-columns: 1fr; max-width: none; }
 }
+
+/* ---------- Cairns field gallery — Michaelmas Cay & Kuranda Army Duck (2026-12-28) ---------- */
+#cairns-travel .cairns-photo-grid {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(12px, 1.5vw, 18px);
+}
+#cairns-travel .cairns-photo-grid .at-region-card figure { aspect-ratio: 4 / 3; }
+#cairns-travel .cairns-photo-grid .at-region-card .body { padding: 14px 14px 16px; flex: 1; }
+#cairns-travel .cairns-photo-grid .at-region-card .tour-region {
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  line-height: 1.6;
+  margin-bottom: 6px;
+}
+#cairns-travel .cairns-photo-grid .at-region-card h3 { font-size: 0.9rem; line-height: 1.45; margin-bottom: 6px; }
+#cairns-travel .cairns-photo-grid .at-region-card p { font-size: 0.78rem; line-height: 1.7; }
+@media (max-width: 1080px) {
+  #cairns-travel .cairns-photo-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  #cairns-travel .cairns-photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+  #cairns-travel .cairns-photo-grid { grid-template-columns: 1fr; }
+}
