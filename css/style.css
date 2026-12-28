@@ -2877,3 +2877,58 @@ body.nav-open .mobile-nav { opacity: 1; visibility: visible; transform: none; }
 @media (max-width: 640px) {
   .course-card .course-price .course-price-now { font-size: 1.06rem; }
 }
+
+/* =========================================================
+   뉴질랜드 남섬 여행 코너 — 현장 사진·권역 블록 (2026-12-28)
+   newzealand.html #south-island-travel
+   ========================================================= */
+#south-island-travel .nz-region + .nz-region { margin-top: clamp(48px, 6vw, 76px); }
+#south-island-travel .nz-region-head { margin-bottom: clamp(20px, 2.6vw, 30px); max-width: 820px; }
+#south-island-travel .nz-region-head .eyebrow { margin-bottom: 10px; }
+#south-island-travel .nz-region-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.35rem, 2.3vw, 1.85rem);
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  color: var(--green-900);
+  margin: 0 0 12px;
+}
+#south-island-travel .nz-region-lead { margin: 0; font-size: 0.95rem; line-height: 1.85; color: var(--muted); }
+#south-island-travel .nz-text { margin: 0 0 14px; font-size: 0.92rem; line-height: 1.85; color: var(--muted); }
+#south-island-travel .nz-sub-title {
+  font-family: var(--font-serif);
+  font-size: 1.16rem;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--green-900);
+  margin: 0 0 14px;
+}
+#south-island-travel .nz-photo-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(14px, 1.8vw, 22px);
+  align-items: stretch;
+}
+#south-island-travel .nz-photo-grid--2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 920px;
+  margin-inline: auto;
+}
+#south-island-travel .nz-photo-grid .at-region-card figure { aspect-ratio: 3 / 2; }
+#south-island-travel .nz-photo-grid .at-region-card .body { padding: 16px 16px 18px; }
+#south-island-travel .nz-photo-grid .at-region-card .tour-region {
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  line-height: 1.6;
+  margin-bottom: 8px;
+}
+#south-island-travel .nz-photo-grid .at-region-card h3 { font-size: 0.96rem; line-height: 1.5; margin-bottom: 8px; }
+#south-island-travel .nz-photo-grid .at-region-card p { font-size: 0.82rem; line-height: 1.75; }
+@media (max-width: 1080px) {
+  #south-island-travel .nz-photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  #south-island-travel .nz-photo-grid,
+  #south-island-travel .nz-photo-grid--2 { grid-template-columns: 1fr; max-width: none; }
+}
