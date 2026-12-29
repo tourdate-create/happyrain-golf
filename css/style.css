@@ -3037,3 +3037,23 @@ body.nav-open .mobile-nav { opacity: 1; visibility: visible; transform: none; }
   #south-island-travel .nz-blog-links-list { flex-direction: column; }
   #south-island-travel .nz-blog-links-list .btn { width: 100%; }
 }
+
+/* =========================================================
+   뉴질랜드 북섬 여행 — 발행 블로그 글 링크 (2026-12-30)
+   newzealand.html #north-island-travel .nz-blog-links
+   ========================================================= */
+#north-island-travel .nz-blog-links {
+  margin-top: clamp(40px, 5vw, 60px);
+  padding: clamp(22px, 2.6vw, 30px) clamp(20px, 2.4vw, 30px);
+  background: var(--white);
+  border: 1px solid var(--line);
+}
+#north-island-travel .nz-blog-links .eyebrow { margin-bottom: 8px; }
+#north-island-travel .nz-blog-links .nz-sub-title { margin-bottom: 8px; }
+#north-island-travel .nz-blog-links-lead { margin: 0 0 18px; font-size: 0.9rem; line-height: 1.8; color: var(--muted); }
+#north-island-travel .nz-blog-links-list { display: flex; flex-wrap: wrap; gap: 10px; }
+#north-island-travel .nz-blog-links-list .btn { width: auto; }
+@media (max-width: 640px) {
+  #north-island-travel .nz-blog-links-list { flex-direction: column; }
+  #north-island-travel .nz-blog-links-list .btn { width: 100%; }
+}
