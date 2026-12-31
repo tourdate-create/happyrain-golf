@@ -2805,7 +2805,7 @@ body.nav-open .mobile-nav { opacity: 1; visibility: visible; transform: none; }
 
 /* 호주 여행 — 도시 7곳(애들레이드 추가) 히어로 eyebrow·도시 바로가기 한 줄 보정 (2026-12-28) */
 @media (min-width: 1151px) {
-  .page-travel .page-hero .hero-eyebrow { font-size: 1rem; letter-spacing: 0.2em; }
+  .page-travel .page-hero .hero-eyebrow { font-size: 1rem; letter-spacing: 0.15em; }
 }
 @media (max-width: 960px) and (min-width: 768px) {
   .page-travel .page-hero .hero-eyebrow { font-size: 0.72rem; letter-spacing: 0.10em; }
@@ -3056,4 +3056,128 @@ body.nav-open .mobile-nav { opacity: 1; visibility: visible; transform: none; }
 @media (max-width: 640px) {
   #north-island-travel .nz-blog-links-list { flex-direction: column; }
   #north-island-travel .nz-blog-links-list .btn { width: 100%; }
+}
+
+/* =========================================================
+   호주 여행 — 08 애보리진 문화 · 09 골드코스트 여행 코너 (2027-01-01)
+   australia-travel.html #aboriginal-culture / #goldcoast-travel
+   ========================================================= */
+#aboriginal-culture .tr-region + .tr-region,
+#goldcoast-travel .tr-region + .tr-region { margin-top: clamp(48px, 6vw, 76px); }
+#aboriginal-culture .tr-region-head,
+#goldcoast-travel .tr-region-head { margin-bottom: clamp(20px, 2.6vw, 30px); max-width: 860px; }
+#aboriginal-culture .tr-region-head .eyebrow,
+#goldcoast-travel .tr-region-head .eyebrow { margin-bottom: 10px; }
+#aboriginal-culture .tr-region-title,
+#goldcoast-travel .tr-region-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.35rem, 2.3vw, 1.85rem);
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  color: var(--green-900);
+  margin: 0 0 12px;
+}
+#aboriginal-culture .tr-region-lead,
+#goldcoast-travel .tr-region-lead { margin: 0; font-size: 0.95rem; line-height: 1.85; color: var(--muted); }
+#aboriginal-culture .tr-text,
+#goldcoast-travel .tr-text { margin: 0 0 14px; font-size: 0.92rem; line-height: 1.85; color: var(--muted); }
+#aboriginal-culture .tr-sub-title,
+#goldcoast-travel .tr-sub-title {
+  font-family: var(--font-serif);
+  font-size: 1.16rem;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--green-900);
+  margin: 0 0 14px;
+}
+#aboriginal-culture .tr-photo-grid,
+#goldcoast-travel .tr-photo-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(14px, 1.8vw, 22px);
+  align-items: stretch;
+}
+#aboriginal-culture .tr-photo-grid--2,
+#goldcoast-travel .tr-photo-grid--2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 920px;
+  margin-inline: auto;
+}
+#aboriginal-culture .tr-photo-grid--3,
+#goldcoast-travel .tr-photo-grid--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+#aboriginal-culture .tr-photo-grid .at-region-card figure,
+#goldcoast-travel .tr-photo-grid .at-region-card figure { aspect-ratio: 3 / 2; }
+#aboriginal-culture .tr-photo-grid .at-region-card .body,
+#goldcoast-travel .tr-photo-grid .at-region-card .body { padding: 16px 16px 18px; }
+#aboriginal-culture .tr-photo-grid .at-region-card .tour-region,
+#goldcoast-travel .tr-photo-grid .at-region-card .tour-region {
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  line-height: 1.6;
+  margin-bottom: 8px;
+}
+#aboriginal-culture .tr-photo-grid .at-region-card h3,
+#goldcoast-travel .tr-photo-grid .at-region-card h3 { font-size: 0.96rem; line-height: 1.5; margin-bottom: 8px; }
+#aboriginal-culture .tr-photo-grid .at-region-card p,
+#goldcoast-travel .tr-photo-grid .at-region-card p { font-size: 0.82rem; line-height: 1.75; }
+#aboriginal-culture .tr-photo-grid--poster,
+#goldcoast-travel .tr-photo-grid--portrait { max-width: 760px; margin-inline: auto; }
+#aboriginal-culture .tr-photo-grid--poster .at-region-card figure,
+#goldcoast-travel .tr-photo-grid--portrait .at-region-card figure { aspect-ratio: 3 / 4; }
+@media (max-width: 1080px) {
+  #aboriginal-culture .tr-photo-grid,
+  #aboriginal-culture .tr-photo-grid--3,
+  #goldcoast-travel .tr-photo-grid,
+  #goldcoast-travel .tr-photo-grid--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  #aboriginal-culture .tr-photo-grid,
+  #aboriginal-culture .tr-photo-grid--2,
+  #aboriginal-culture .tr-photo-grid--3,
+  #goldcoast-travel .tr-photo-grid,
+  #goldcoast-travel .tr-photo-grid--2,
+  #goldcoast-travel .tr-photo-grid--3 { grid-template-columns: 1fr; max-width: none; }
+}
+
+/* =========================================================
+   호주 여행 — 08 애보리진 문화 여행 발행 블로그 글 링크 (2027-01-01)
+   australia-travel.html #aboriginal-culture .tr-blog-links
+   ========================================================= */
+#aboriginal-culture .tr-blog-links {
+  margin-top: clamp(40px, 5vw, 60px);
+  padding: clamp(22px, 2.6vw, 30px) clamp(20px, 2.4vw, 30px);
+  background: var(--white);
+  border: 1px solid var(--line);
+}
+#aboriginal-culture .tr-blog-links .eyebrow { margin-bottom: 8px; }
+#aboriginal-culture .tr-blog-links .tr-sub-title { margin-bottom: 8px; }
+#aboriginal-culture .tr-blog-links-lead { margin: 0 0 18px; font-size: 0.9rem; line-height: 1.8; color: var(--muted); }
+#aboriginal-culture .tr-blog-links-list { display: flex; flex-wrap: wrap; gap: 10px; }
+#aboriginal-culture .tr-blog-links-list .btn { width: auto; }
+@media (max-width: 640px) {
+  #aboriginal-culture .tr-blog-links-list { flex-direction: column; }
+  #aboriginal-culture .tr-blog-links-list .btn { width: 100%; }
+}
+
+/* =========================================================
+   호주 여행 — 09 골드코스트 여행 발행 블로그 글 링크 (2027-01-01)
+   australia-travel.html #goldcoast-travel .tr-blog-links
+   ========================================================= */
+#goldcoast-travel .tr-blog-links {
+  margin-top: clamp(40px, 5vw, 60px);
+  padding: clamp(22px, 2.6vw, 30px) clamp(20px, 2.4vw, 30px);
+  background: var(--white);
+  border: 1px solid var(--line);
+}
+#goldcoast-travel .tr-blog-links .eyebrow { margin-bottom: 8px; }
+#goldcoast-travel .tr-blog-links .tr-sub-title { margin-bottom: 8px; }
+#goldcoast-travel .tr-blog-links-lead { margin: 0 0 18px; font-size: 0.9rem; line-height: 1.8; color: var(--muted); }
+#goldcoast-travel .tr-blog-links-list { display: flex; flex-wrap: wrap; gap: 10px; }
+#goldcoast-travel .tr-blog-links-list .btn { width: auto; }
+@media (max-width: 640px) {
+  #goldcoast-travel .tr-blog-links-list { flex-direction: column; }
+  #goldcoast-travel .tr-blog-links-list .btn { width: 100%; }
 }
