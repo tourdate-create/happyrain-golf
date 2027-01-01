@@ -3181,3 +3181,212 @@ body.nav-open .mobile-nav { opacity: 1; visibility: visible; transform: none; }
   #goldcoast-travel .tr-blog-links-list { flex-direction: column; }
   #goldcoast-travel .tr-blog-links-list .btn { width: 100%; }
 }
+
+/* =========================================================
+   이벤트 허브 — events.html (2027-01-02)
+   ========================================================= */
+.page-events .page-hero .hero-media img { object-position: center 46%; }
+
+/* 카테고리 탭 내비게이션 */
+.ev-cat-section { padding-top: clamp(36px, 5vw, 56px); }
+.ev-cats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+.ev-cat {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 92px;
+  padding: 18px 18px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  transition: border-color 0.3s var(--ease), transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
+}
+.ev-cat:hover,
+.ev-cat:focus-visible {
+  border-color: var(--emerald);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
+.ev-cat-ico {
+  width: 46px;
+  height: 46px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--mint-100);
+  font-size: 1.3rem;
+  line-height: 1;
+}
+.ev-cat-body { display: flex; flex-direction: column; gap: 2px; min-width: 0; line-height: 1.4; }
+.ev-cat-en {
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold-strong);
+}
+.ev-cat strong {
+  font-family: var(--font-serif);
+  font-size: 1.04rem;
+  font-weight: 600;
+  color: var(--green-900);
+}
+.ev-cat-note { font-size: 0.76rem; color: var(--muted); }
+
+/* 섹션 제목 보조 문구 */
+.ev-h2-sub {
+  display: block;
+  margin-top: 8px;
+  font-family: var(--font-sans);
+  font-size: clamp(0.92rem, 1.1vw, 1.02rem);
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--gold-strong);
+}
+
+/* 이벤트 카드 */
+.ev-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  align-items: stretch;
+}
+.ev-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: clamp(22px, 2.4vw, 30px);
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--emerald);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+.ev-card--soon { border-top-color: var(--gold); }
+.ev-card-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  margin-bottom: 14px;
+}
+.ev-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 2px;
+  background: var(--emerald);
+  color: #ffffff;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  line-height: 1.5;
+}
+.ev-badge--gold { background: var(--gold-strong); }
+.ev-status {
+  font-size: 0.74rem;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+}
+.ev-card h3 {
+  font-size: clamp(1.16rem, 1.6vw, 1.34rem);
+  line-height: 1.4;
+  margin-bottom: 4px;
+}
+.ev-card .ev-sub {
+  font-family: var(--font-display);
+  font-size: 0.84rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--gold-strong);
+  margin-bottom: 14px;
+}
+.ev-meta {
+  margin: 0 0 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  display: grid;
+  gap: 8px;
+}
+.ev-meta > div {
+  display: grid;
+  grid-template-columns: 54px minmax(0, 1fr);
+  gap: 10px;
+  font-size: 0.85rem;
+  line-height: 1.65;
+}
+.ev-meta dt {
+  color: var(--gold-strong);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding-top: 2px;
+}
+.ev-meta dd { margin: 0; color: var(--text); }
+.ev-card p {
+  font-size: 0.9rem;
+  line-height: 1.8;
+  color: var(--muted);
+}
+.ev-card .ev-card-foot {
+  margin-top: auto;
+  padding-top: 18px;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--emerald);
+}
+.ev-card .ev-card-foot a { border-bottom: 1px solid rgba(18, 121, 90, 0.35); padding-bottom: 2px; }
+
+.ev-note-box {
+  margin-top: 22px;
+  padding: 16px 20px;
+  background: rgba(255, 255, 255, 0.6);
+  border-left: 3px solid var(--gold);
+  font-size: 0.84rem;
+  line-height: 1.75;
+  color: var(--muted);
+}
+.ev-note-box strong { color: var(--green-800); }
+
+/* 더 많은 이벤트 — 문의 채널 카드 */
+.ev-more {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.ev-more-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: clamp(24px, 2.6vw, 32px);
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+.ev-more-card h3 { font-size: 1.14rem; margin-top: 8px; }
+.ev-more-card p { font-size: 0.88rem; line-height: 1.75; color: var(--muted); margin-bottom: 12px; }
+.ev-more-card .btn { margin-top: auto; width: 100%; padding: 0 16px; font-size: 0.9rem; }
+.ev-more-card .btn svg { width: 18px; height: 18px; }
+
+@media (max-width: 1080px) {
+  .ev-cats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ev-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ev-more { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  .ev-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) {
+  .ev-cats { grid-template-columns: 1fr; }
+  .ev-cat { min-height: 0; padding: 14px 16px; }
+  .ev-cat-ico { width: 42px; height: 42px; font-size: 1.2rem; }
+  .ev-meta > div { grid-template-columns: 46px minmax(0, 1fr); gap: 8px; }
+}
