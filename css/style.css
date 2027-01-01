@@ -3342,6 +3342,7 @@ body.nav-open .mobile-nav { opacity: 1; visibility: visible; transform: none; }
   color: var(--emerald);
 }
 .ev-card .ev-card-foot a { border-bottom: 1px solid rgba(18, 121, 90, 0.35); padding-bottom: 2px; }
+.ev-tel { white-space: nowrap; }
 
 .ev-note-box {
   margin-top: 22px;
