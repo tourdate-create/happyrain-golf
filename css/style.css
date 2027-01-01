@@ -3391,3 +3391,32 @@ body.nav-open .mobile-nav { opacity: 1; visibility: visible; transform: none; }
   .ev-cat-ico { width: 42px; height: 42px; font-size: 1.2rem; }
   .ev-meta > div { grid-template-columns: 46px minmax(0, 1fr); gap: 8px; }
 }
+
+/* =========================================================
+   이벤트 — 세계 골프 대회 발행 블로그 글 링크 (2027-01-02)
+   events.html #golf-events .ev-blog-links
+   ========================================================= */
+#golf-events .ev-blog-links {
+  margin-top: clamp(28px, 3.2vw, 40px);
+  padding: clamp(22px, 2.6vw, 30px) clamp(20px, 2.4vw, 30px);
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+#golf-events .ev-blog-links .eyebrow { margin-bottom: 8px; }
+#golf-events .ev-blog-links-title {
+  font-family: var(--font-serif);
+  font-size: 1.16rem;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--green-900);
+  margin: 0 0 8px;
+}
+#golf-events .ev-blog-links-lead { margin: 0 0 18px; font-size: 0.9rem; line-height: 1.8; color: var(--muted); }
+#golf-events .ev-blog-links-list { display: flex; flex-wrap: wrap; gap: 10px; }
+#golf-events .ev-blog-links-list .btn { width: auto; }
+@media (max-width: 640px) {
+  #golf-events .ev-blog-links-list { flex-direction: column; }
+  #golf-events .ev-blog-links-list .btn { width: 100%; }
+}
