@@ -64,7 +64,8 @@
       "https://happyraingolf.blogspot.com",
       "https://www.youtube.com/@happyrain_australia",
       "https://www.youtube.com/@happyrain_japan",
-      "https://pf.kakao.com/_xbAxhDX"
+      "https://pf.kakao.com/_xbAxhDX",
+      "https://www.instagram.com/seou5410/"
     ]
   }
   </script>
@@ -283,7 +284,7 @@
       justify-content: center;
       gap: 10px;
       min-height: 60px;
-      margin: 0 0 28px;
+      margin: 0 0 10px;
       padding: 12px 18px;
       border-radius: 16px;
       background: #fee500;
@@ -299,6 +300,36 @@
     .kakao-cta:active { transform: scale(0.99); background: #f7de00; }
     @media (hover: hover) {
       .kakao-cta:hover { background: #ffe94d; box-shadow: 0 12px 26px rgba(254, 229, 0, 0.36); }
+    }
+
+    /* 링크 복사 (보조 버튼 · 전체 너비) */
+    .copy-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      min-height: 48px;
+      margin: 0 0 28px;
+      padding: 11px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(12, 84, 60, 0.16);
+      background: rgba(255, 255, 255, 0.78);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      line-height: 1.2;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 1px 4px rgba(10, 62, 45, 0.04);
+      transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.12s ease;
+    }
+    .copy-link svg { width: 17px; height: 17px; flex: none; color: var(--emerald-600); }
+    .copy-link .copy-sub { font-size: 11.5px; font-weight: 400; color: #5e736a; }
+    .copy-link:active { transform: scale(0.99); background: var(--mint); border-color: rgba(23, 161, 115, 0.45); }
+    @media (hover: hover) {
+      .copy-link:hover { border-color: rgba(23, 161, 115, 0.45); background: #ffffff; box-shadow: 0 6px 16px rgba(10, 62, 45, 0.08); }
     }
 
     .kakao-float {
@@ -526,11 +557,11 @@
           <span class="ql">이메일</span>
           <span class="qs">tourdate@nate.com</span>
         </a>
-        <button class="qbtn" type="button" id="copyLink" aria-label="이 페이지 주소 복사">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 0 0 5 0l3-3a3.5 3.5 0 0 0-5-5l-1.5 1.5"/><path d="M14 10.5a3.5 3.5 0 0 0-5 0l-3 3a3.5 3.5 0 0 0 5 5l1.5-1.5"/></svg>
-          <span class="ql">링크 복사</span>
-          <span class="qs">이 페이지 주소</span>
-        </button>
+        <a class="qbtn" href="https://www.instagram.com/seou5410/" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>
+          <span class="ql">인스타그램</span>
+          <span class="qs">@seou5410</span>
+        </a>
       </nav>
 
       <a class="kakao-cta" href="https://pf.kakao.com/_xbAxhDX/chat" target="_blank" rel="noopener noreferrer">
@@ -540,6 +571,12 @@
           <span class="d">톡으로 바로 물어보기</span>
         </span>
       </a>
+
+      <button class="copy-link" type="button" id="copyLink" aria-label="이 페이지 주소 복사">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 0 0 5 0l3-3a3.5 3.5 0 0 0-5-5l-1.5 1.5"/><path d="M14 10.5a3.5 3.5 0 0 0-5 0l-3 3a3.5 3.5 0 0 0 5 5l1.5-1.5"/></svg>
+        <span class="copy-label">링크 복사</span>
+        <span class="copy-sub">이 페이지 주소</span>
+      </button>
 
       <section class="sec" aria-labelledby="site-h">
         <div class="sec-head">
